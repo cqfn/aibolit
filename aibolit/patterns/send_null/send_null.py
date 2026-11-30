@@ -24,7 +24,9 @@ class SendNull:
         lines = set()
         invocatios_types = [
             ASTNodeType.METHOD_INVOCATION,
+            ASTNodeType.SUPER_METHOD_INVOCATION,
             ASTNodeType.EXPLICIT_CONSTRUCTOR_INVOCATION,
+            ASTNodeType.SUPER_CONSTRUCTOR_INVOCATION,
             ASTNodeType.CLASS_CREATOR
         ]
         for node in ast.proxy_nodes(*invocatios_types):
