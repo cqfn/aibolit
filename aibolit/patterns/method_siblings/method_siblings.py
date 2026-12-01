@@ -14,7 +14,8 @@ class MethodSiblings:
     """
     def _is_method_names_close(self, node: ASTNode, new_node: ASTNode) -> bool:
         splited_name = re.split('([A-Z][^A-Z]*)', node.name)
-        return len(splited_name) > 1 and new_node.name.startswith(splited_name[0])
+        return (len(splited_name) > 1 and splited_name[0] != '' and
+                new_node.name.startswith(splited_name[0]))
 
     def value(self, ast: AST) -> List[int]:
         numbers: List[int] = []

@@ -32,3 +32,10 @@ class MethodSiblingsTestCase(unittest.TestCase):
         pattern = MethodSiblings()
         lines = pattern.value(ast)
         self.assertEqual(lines, [8, 11])
+
+    def test_ignore_uppercase_first_method(self):
+        filepath = self.current_directory / 'UppercaseFirstMethodSiblings.java'
+        ast = AST.build_from_javalang(build_ast(filepath))
+        pattern = MethodSiblings()
+        lines = pattern.value(ast)
+        self.assertEqual(lines, [8, 11])
