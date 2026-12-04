@@ -14,11 +14,12 @@ class MethodSiblings:
     """
     def _is_method_names_close(self, node: ASTNode, new_node: ASTNode) -> bool:
         splited_name = re.split('([A-Z][^A-Z]*)', node.name)
-        return len(splited_name) > 1 and new_node.name.startswith(splited_name[0])
+        return (len(splited_name) > 1 and splited_name[0] != '' and
+                new_node.name.startswith(splited_name[0]))
 
     def value(self, ast: AST) -> List[int]:
         numbers: List[int] = []
-        method_nodes = ast.proxy_nodes(ASTNodeType.METHOD_DECLARATION)
+        method_nodes = list(ast.proxy_nodes(ASTNodeType.METHOD_DECLARATION))
 
         for node in method_nodes:
             for new_node in method_nodes:
