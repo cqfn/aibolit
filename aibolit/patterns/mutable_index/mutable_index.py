@@ -34,7 +34,9 @@ class MutableIndex:
         for decl in node_control.proxy_nodes(ASTNodeType.VARIABLE_DECLARATOR):
             result.add(decl.name)
         for assignment in node_control.proxy_nodes(ASTNodeType.ASSIGNMENT):
-            result.add(assignment.expressionl.member)
+            target = assignment.expressionl
+            if target.node_type == ASTNodeType.MEMBER_REFERENCE:
+                result.add(target.member)
         return result
 
     def _handle_assignment(self, index_names: set[str], for_body: AST) -> set[LineNumber]:
@@ -49,7 +51,7 @@ class MutableIndex:
         result = set()
         for op in for_body.proxy_nodes(ASTNodeType.STATEMENT_EXPRESSION):
             expr = op.expression
-            if expr.node_type != ASTNodeType.ASSIGNMENT and expr.member in index_names:
+            if expr.node_type == ASTNodeType.MEMBER_REFERENCE and expr.member in index_names:
                 unary_operators = ('++', '--')
                 for operator in expr.prefix_operators:
                     if operator in unary_operators:
