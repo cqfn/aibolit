@@ -18,3 +18,10 @@ class PublicStaticMethodPatternTestCase(TestCase):
         pattern = PublicStaticMethod()
         lines = pattern.value(ast)
         self.assertEqual(len(lines), 1)
+
+    def test_find_implicitly_public_interface_methods(self):
+        filepath = self.current_directory / 'ImplicitPublicStaticInterfaceMethod.java'
+        ast = AST.build_from_javalang(build_ast(filepath))
+        pattern = PublicStaticMethod()
+        lines = pattern.value(ast)
+        self.assertEqual(lines, [5, 11])
