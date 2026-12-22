@@ -13,9 +13,8 @@ class MethodSiblings:
     start with the same names
     """
     def _is_method_names_close(self, node: ASTNode, new_node: ASTNode) -> bool:
-        splited_name = re.split('([A-Z][^A-Z]*)', node.name)
-        return (len(splited_name) > 1 and splited_name[0] != '' and
-                new_node.name.startswith(splited_name[0]))
+        parts = [part for part in re.split('([A-Z][^A-Z]*)', node.name) if part]
+        return len(parts) > 1 and new_node.name.startswith(parts[0])
 
     def value(self, ast: AST) -> List[int]:
         numbers: List[int] = []

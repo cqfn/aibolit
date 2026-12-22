@@ -39,3 +39,10 @@ class MethodSiblingsTestCase(unittest.TestCase):
         pattern = MethodSiblings()
         lines = pattern.value(ast)
         self.assertEqual(lines, [8, 11])
+
+    def test_find_uppercase_siblings(self):
+        filepath = self.current_directory / 'UppercaseMethodSiblings.java'
+        ast = AST.build_from_javalang(build_ast(filepath))
+        pattern = MethodSiblings()
+        lines = pattern.value(ast)
+        self.assertEqual(lines, [8, 11])
