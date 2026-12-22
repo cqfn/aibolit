@@ -46,3 +46,17 @@ class MethodSiblingsTestCase(unittest.TestCase):
         pattern = MethodSiblings()
         lines = pattern.value(ast)
         self.assertEqual(lines, [8, 11])
+
+    def test_ignore_partial_first_segment(self):
+        filepath = self.current_directory / 'PrefixOnlyMethodSiblings.java'
+        ast = AST.build_from_javalang(build_ast(filepath))
+        pattern = MethodSiblings()
+        lines = pattern.value(ast)
+        self.assertEqual(lines, [])
+
+    def test_ignore_single_word_second_method(self):
+        filepath = self.current_directory / 'SingleWordLastMethodSiblings.java'
+        ast = AST.build_from_javalang(build_ast(filepath))
+        pattern = MethodSiblings()
+        lines = pattern.value(ast)
+        self.assertEqual(lines, [])
