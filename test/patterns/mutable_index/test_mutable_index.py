@@ -114,3 +114,24 @@ class MutableIndexTestCase(TestCase):
             MutableIndex().value(Path(self.dir_path, 'MutableIndexQualifiedControl.java')),
             'Should not fail on a qualified index in the loop control',
         )
+
+    def test_find_mutation_of_qualified_index(self):
+        self.assertEqual(
+            [9],
+            MutableIndex().value(Path(self.dir_path, 'MutableIndexQualifiedIndex.java')),
+            'Should match mutation of an index assigned through this in the loop control',
+        )
+
+    def test_find_qualified_mutation_of_index(self):
+        self.assertEqual(
+            [9, 10],
+            MutableIndex().value(Path(self.dir_path, 'MutableIndexQualifiedMutation.java')),
+            'Should match mutation of an index through this in the loop body',
+        )
+
+    def test_ignore_field_shadowed_by_index(self):
+        self.assertEqual(
+            [],
+            MutableIndex().value(Path(self.dir_path, 'MutableIndexFieldShadowedByIndex.java')),
+            'Should ignore mutation of a field shadowed by the declared index',
+        )
