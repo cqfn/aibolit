@@ -54,7 +54,9 @@ def _is_this_reference(node: ASTNode) -> bool:
 
 
 def _method_invocation(node: ASTNode) -> bool:
-    first_child = next(node.children)
+    first_child = next(node.children, None)
+    if first_child is None:
+        return False
     return first_child.node_type == ASTNodeType.METHOD_INVOCATION
 
 
