@@ -56,3 +56,17 @@ class ArrayAsArgumentTestCase(TestCase):
         self.assertEqual(
             [5], self.pattern.value(ast), 'Should match constructor with array as argument'
         )
+
+    def test_VarargsAsArgument(self):
+        file = Path(self.dir_path, 'VarargsAsArgument.java')
+        ast = AST.build_from_javalang(build_ast(file))
+        self.assertEqual(
+            [5], self.pattern.value(ast), 'Should match method with varargs as argument'
+        )
+
+    def test_ConstructorWithVarargsAsArgument(self):
+        file = Path(self.dir_path, 'ConstructorWithVarargsAsArgument.java')
+        ast = AST.build_from_javalang(build_ast(file))
+        self.assertEqual(
+            [5], self.pattern.value(ast), 'Should match constructor with varargs as argument'
+        )
