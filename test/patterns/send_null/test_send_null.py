@@ -296,6 +296,38 @@ def test_null_in_ternary_expression_comparison_with_class_creator() -> None:
     assert _offending_lines(content) == []
 
 
+def test_pass_null_through_super_method_invocation() -> None:
+    content = dedent(
+        '''\
+        class Book extends Base {
+          void test() {
+            super.consume(null);
+          }
+        }
+        class Base {
+          void consume(Object x) {}
+        }
+        '''
+    ).strip()
+    assert _offending_lines(content) == [3]
+
+
+def test_pass_null_through_super_constructor_invocation() -> None:
+    content = dedent(
+        '''\
+        class Book extends Base {
+          Book() {
+            super(null);
+          }
+        }
+        class Base {
+          Base(Object x) {}
+        }
+        '''
+    ).strip()
+    assert _offending_lines(content) == [3]
+
+
 def _offending_lines(content: str) -> list[int]:
     """Return a list of lines offending SendNull pattern."""
     ast = AST.build_from_javalang(build_ast_from_string(content))
