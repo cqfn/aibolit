@@ -54,8 +54,11 @@ def _is_this_reference(node: ASTNode) -> bool:
 
 
 def _method_invocation(node: ASTNode) -> bool:
-    first_child = next(node.children)
-    return first_child.node_type == ASTNodeType.METHOD_INVOCATION
+    first_child = next(node.children, None)
+    return (
+        first_child is not None and
+        first_child.node_type == ASTNodeType.METHOD_INVOCATION
+    )
 
 
 def _is_expression_memeber_ref(node: ASTNode) -> bool:
