@@ -56,6 +56,19 @@ def test_getter_using_this_reference() -> None:
     assert _offending_lines(content) == [3]
 
 
+def test_getter_returning_bare_this() -> None:
+    content = dedent(
+        '''\
+        class Dummy {
+            public Dummy getSelf() {
+                return this;
+            }
+        }
+        '''
+    ).strip()
+    assert _offending_lines(content) == [2]
+
+
 def test_getter_with_leading_assert() -> None:
     content = dedent(
         '''\
