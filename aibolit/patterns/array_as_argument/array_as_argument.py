@@ -15,7 +15,7 @@ class ArrayAsArgument:
         lines: List[int] = []
         for method_declaration in ast.proxy_nodes(ASTNodeType.METHOD_DECLARATION,
                                                   ASTNodeType.CONSTRUCTOR_DECLARATION):
-            if any(len(parameter.type.dimensions) > 0
+            if any(len(parameter.type.dimensions) > 0 or parameter.varargs
                    for parameter in method_declaration.parameters):
                 lines.append(method_declaration.line)
         return lines
