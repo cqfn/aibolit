@@ -100,3 +100,17 @@ class MutableIndexTestCase(TestCase):
             MutableIndex().value(Path(self.dir_path, 'MutableIndexNoBlockFor.java')),
             'Should match mutable index in for with no block',
         )
+
+    def test_ignores_object_construction_in_body(self):
+        self.assertEqual(
+            [],
+            MutableIndex().value(Path(self.dir_path, 'MutableIndexObjectConstruction.java')),
+            'A standalone constructor call in the body must not raise',
+        )
+
+    def test_ignores_qualified_index_name(self):
+        self.assertEqual(
+            [],
+            MutableIndex().value(Path(self.dir_path, 'MutableIndexQualifiedIndex.java')),
+            'A qualified index (this.i) in the control must not raise',
+        )
