@@ -10,10 +10,31 @@ class PublicStaticMethod:
     """
     Check method with 'public static'
     """
-    def _check_public_static(self, node: ASTNode):
-        if all(type in node.modifiers for type in ['public', 'static']):
-            return True
+    _type_declarations = frozenset({
+        ASTNodeType.INTERFACE_DECLARATION,
+        ASTNodeType.CLASS_DECLARATION,
+        ASTNodeType.ENUM_DECLARATION,
+        ASTNodeType.ANNOTATION_DECLARATION,
+    })
+
+    def _is_in_interface(self, node: ASTNode) -> bool:
+        parent = node.parent
+        while parent is not None:
+            if parent.node_type in self._type_declarations:
+                return parent.node_type == ASTNodeType.INTERFACE_DECLARATION
+            parent = parent.parent
         return False
+
+    def _check_public_static(self, node: ASTNode):
+        if 'static' not in node.modifiers:
+            return False
+        if 'public' in node.modifiers:
+            return True
+        # Interface methods are implicitly public unless explicitly
+        # private (JLS 9.4), so an omitted modifier still means public.
+        if 'private' in node.modifiers or 'protected' in node.modifiers:
+            return False
+        return self._is_in_interface(node)
 
     def value(self, ast: AST):
         lines: List[int] = []
